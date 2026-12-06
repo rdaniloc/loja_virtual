@@ -15,10 +15,11 @@ Abra [localhost:3000](http://localhost:3000) com o terminal ativo. Use o endere�
 
 ## Experimentar a loja
 
-1. Abra um produto pelo catálogo e adicione à sacola.
-2. Altere a quantidade na sacola e avance para o pagamento.
-3. Escolha retirada ou entrega e selecione Pix ou cartão.
-4. Confirme o pedido de teste. O checkout exibe um resumo da compra simulada.
+1. Conheça a Doçaria da Foz na página inicial e clique em **Ver catálogo**.
+2. Adicione um doce à sacola pelo catálogo ou pela página de um produto.
+3. Altere a quantidade na sacola e avance para o pagamento.
+4. Escolha retirada ou entrega e selecione Pix ou cartão.
+5. Confirme o pedido de teste. O checkout exibe um resumo da compra simulada.
 
 A sacola fica salva no navegador. O checkout utiliza valores fictícios e mostra a aprovação simulada dentro da loja.
 
@@ -28,7 +29,7 @@ A sacola fica salva no navegador. O checkout utiliza valores fictícios e mostra
 - `app/globals.css` contém as cores, fontes e layouts.
 - `public/images/` contém as imagens da vitrine e dos produtos.
 
-As páginas de produto incluem informações estruturadas de preço e disponibilidade. As categorias e produtos entram no `sitemap.xml`. Ao publicar, defina `SITE_URL` em `.env.local` ou no ambiente da hospedagem como o endereço público da loja. Use `.env.example` como modelo.
+As páginas de produto incluem informações estruturadas de preço e disponibilidade. O catálogo, as categorias e os produtos entram no `sitemap.xml`. Ao publicar, defina `SITE_URL` em `.env.local` ou no ambiente da hospedagem como o endereço público da loja. Use `.env.example` como modelo.
 
 ## Verificar alterações
 

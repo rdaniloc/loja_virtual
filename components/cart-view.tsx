@@ -24,7 +24,7 @@ export function CartView() {
           <ShoppingBag size={34} strokeWidth={1.4} aria-hidden />
           <h2>Sua sacola está vazia</h2>
           <p>Escolha um doce para começar o pedido.</p>
-          <Link className="button button-primary" href="/#doces">Ver catálogo</Link>
+          <Link className="button button-primary" href="/catalogo">Ver catálogo</Link>
         </div>
       ) : (
         <div className="order-layout">
@@ -55,7 +55,7 @@ export function CartView() {
                 </div>
               </article>
             ))}
-            <Link className="text-link" href="/#doces">Continuar comprando</Link>
+            <Link className="text-link" href="/catalogo">Continuar comprando</Link>
           </div>
           <OrderSummary subtotal={subtotal}>
             <Link className="button button-primary summary-action" href="/finalizar">Ir para pagamento</Link>

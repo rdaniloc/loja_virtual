@@ -28,15 +28,15 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   return (
-    <section className="container inner-page catalog-section">
+    <section className="container inner-page">
       <nav className="breadcrumbs" aria-label="Localização">
-        <Link href="/#doces">Catálogo</Link><span aria-hidden>/</span><span aria-current="page">{category.name}</span>
+        <Link href="/catalogo">Catálogo</Link><span aria-hidden>/</span><span aria-current="page">{category.name}</span>
       </nav>
       <div className="inner-heading">
         <h1>{category.name}</h1>
         <p>{category.description}</p>
       </div>
-      <div className="category-filter"><CategoryLinks active={category.slug} /></div>
+      <CategoryLinks active={category.slug} />
       <ProductGrid products={products.filter((product) => product.category === category.slug)} />
     </section>
   );

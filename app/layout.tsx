@@ -37,8 +37,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="container header-inner">
             <Link href="/" className="wordmark" aria-label={`${STORE_NAME}, início`}>{STORE_NAME}<span>.</span></Link>
             <nav className="main-nav" aria-label="Navegação principal">
-              <Link href="/#doces">Catálogo</Link>
               <Link href="/#sobre">Sobre a loja</Link>
+              <Link href="/catalogo">Catálogo</Link>
             </nav>
             <CartLink />
           </div>
@@ -51,9 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p>Loja fictícia criada como projeto de portfólio.</p>
             </div>
             <nav aria-label="Links do rodapé">
-              <Link href="/#doces">Catálogo</Link>
-              <Link href="/sacola">Sacola</Link>
               <Link href="/#sobre">Sobre a loja</Link>
+              <Link href="/catalogo">Catálogo</Link>
+              <Link href="/sacola">Sacola</Link>
             </nav>
           </div>
         </footer>

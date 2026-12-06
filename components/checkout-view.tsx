@@ -60,7 +60,7 @@ export function CheckoutView() {
           <div><dt>Recebimento</dt><dd>{receipt.delivery}</dd></div>
           <div><dt>Total</dt><dd>{formatPrice(receipt.total)}</dd></div>
         </dl>
-        <Link className="button button-primary" href="/#doces">Voltar ao catálogo</Link>
+        <Link className="button button-primary" href="/catalogo">Voltar ao catálogo</Link>
       </section>
     );
   }
@@ -77,7 +77,7 @@ export function CheckoutView() {
         <div className="empty-state cart-empty">
           <h2>Sua sacola está vazia</h2>
           <p>Adicione um doce ao pedido para continuar.</p>
-          <Link className="button button-primary" href="/#doces">Ver catálogo</Link>
+          <Link className="button button-primary" href="/catalogo">Ver catálogo</Link>
         </div>
       ) : (
         <form className="order-layout" onSubmit={finishOrder}>

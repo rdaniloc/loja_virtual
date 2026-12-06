@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
     <div className="container inner-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productData).replace(/</g, "\\u003c") }} />
       <nav className="breadcrumbs" aria-label="Localização">
-        <Link href="/#doces">Catálogo</Link>
+        <Link href="/catalogo">Catálogo</Link>
         {category && <><span aria-hidden>/</span><Link href={`/categorias/${category.slug}`}>{category.name}</Link></>}
         <span aria-hidden>/</span><span aria-current="page">{product.name}</span>
       </nav>
@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: Props) {
       </section>
       <section className="related-products" aria-labelledby="related-title">
         <h2 id="related-title">Experimente também</h2>
-        <ProductGrid products={related} />
+        <ProductGrid products={related} heading="h3" />
       </section>
     </div>
   );
