@@ -22,26 +22,34 @@ export function AddToCart({ slug, name, stock, compact = false }: {
   stock: number;
   compact?: boolean;
 }) {
-  const { items } = useCart();
+  const { items, ready } = useCart();
   const quantity = items.find((item) => item.slug === slug)?.quantity ?? 0;
+  const atStockLimit = quantity >= stock;
+  const disabled = !ready || atStockLimit;
   let text = compact ? "Adicionar" : "Adicionar à sacola";
   if (stock === 0) text = "Esgotado";
-  else if (quantity >= stock) text = "Limite na sacola";
+  else if (!ready) text = "Carregando…";
+  else if (atStockLimit) text = "Limite na sacola";
 
   return (
     <div className={compact ? "add-action compact" : "add-action"}>
       <button
         type="button"
         className={compact ? "button button-small button-outline" : "button button-primary"}
-        disabled={quantity >= stock}
-        aria-label={quantity >= stock ? text : `Adicionar ${name} à sacola`}
+        disabled={disabled}
+        aria-label={disabled ? text : `Adicionar ${name} à sacola`}
         onClick={() => addToCart(slug)}
       >
-        <Plus size={16} aria-hidden />
+        {!disabled && <Plus size={16} aria-hidden />}
         {text}
       </button>
       <span className="cart-feedback" aria-live="polite">
-        {quantity > 0 && <><Check size={13} aria-hidden /> {quantity} na sacola</>}
+        {quantity > 0 && (
+          <>
+            <Check size={13} aria-hidden />
+            <Link href="/sacola" className="text-link">{quantity} na sacola</Link>
+          </>
+        )}
       </span>
     </div>
   );
